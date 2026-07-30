@@ -48,7 +48,8 @@ export default function App() {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [wordOfDay, setWordOfDay] = useState<{ fr: string; kh: string; phon: string } | null>(null);
   const [isRefreshingWord, setIsRefreshingWord] = useState(false);
-  const [a11y, setA11y] = useState(() => localStorage.getItem('khmer_a11y') === '1');
+  // Mode malvoyant activé PAR DÉFAUT (app familiale, grands-parents) — off seulement si explicitement désactivé
+  const [a11y, setA11y] = useState(() => localStorage.getItem('khmer_a11y') !== '0');
 
   // Mode malvoyant : ajoute/retire la classe .a11y sur <html> (agrandit toute l'UI)
   useEffect(() => {

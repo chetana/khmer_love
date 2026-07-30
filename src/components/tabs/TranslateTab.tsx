@@ -316,7 +316,7 @@ export function TranslateTab({
               placeholder={`Écris en français pour ${relationship.listenerPronounFr}...`}
               className="w-full h-32 p-0 bg-transparent border-none focus:ring-0 text-xl transition-all placeholder:text-stone-300 resize-none"
             />
-            <div className="flex justify-between items-center mt-2">
+            <div className="t-actions flex justify-between items-center mt-2">
               <div className="flex gap-2">
                 {/* Gallery */}
                 <button
@@ -403,14 +403,15 @@ export function TranslateTab({
                   </AnimatePresence>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] text-stone-300">⌘↵</span>
+              <div className="t-send flex items-center gap-2">
+                <span className="kbd-hint text-[10px] text-stone-300">⌘↵</span>
                 <button
                   onClick={() => handleTranslate()}
                   disabled={isLoading || (!inputText.trim() && !pendingImage)}
-                  className="p-3 bg-stone-800 text-white rounded-full hover:bg-stone-900 shadow-lg disabled:bg-stone-100 disabled:text-stone-300 transition-all"
+                  className="t-send-btn p-3 bg-stone-800 text-white rounded-full hover:bg-stone-900 shadow-lg disabled:bg-stone-100 disabled:text-stone-300 transition-all flex items-center justify-center gap-2"
                 >
                   {isLoading ? <Sparkles className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
+                  <span className="send-label font-semibold">Envoyer</span>
                 </button>
               </div>
             </div>

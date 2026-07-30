@@ -36,6 +36,15 @@ html.a11y header {
 html.a11y .rel-grid {
   grid-template-columns: 1fr !important;
 }
+/* Zone d'envoi : le bouton "Envoyer" passe pleine largeur sur une 2e ligne en mode A+
+   (sinon il déborde/est coupé à droite sur écran étroit). */
+html.a11y .t-actions { flex-wrap: wrap; }
+html.a11y .t-send { width: 100%; margin-top: 0.6rem; }
+html.a11y .t-send-btn { width: 100%; }
+html.a11y .kbd-hint { display: none; } /* raccourci ⌘↵ inutile au tactile */
+/* Label "Envoyer" : masqué en mode normal (bouton = icône seule), affiché en A+ */
+.send-label { display: none; }
+html.a11y .send-label { display: inline; }
 /* Contraste : les gris trop clairs deviennent lisibles */
 html.a11y .text-stone-300,
 html.a11y .text-stone-400 {
