@@ -14,7 +14,7 @@ export function Header({ relationship, onOpenPicker, a11y, onToggleA11y }: Heade
   return (
     <header className="px-4 py-3 flex justify-between items-center gap-2 border-b border-stone-100">
       {/* Concept visual: you (🧑) → family member */}
-      <div className="flex items-center gap-1 flex-shrink-0">
+      <div className="a11y-hide flex items-center gap-1 flex-shrink-0">
         <span className="text-2xl">🧑</span>
         <span className="text-stone-300 text-xs font-bold">→</span>
         <span className="text-2xl">{relationship.emoji}</span>
@@ -53,7 +53,7 @@ export function Header({ relationship, onOpenPicker, a11y, onToggleA11y }: Heade
         </button>
 
         {/* FR ↔ KH indicator (non-interactive, just visual) */}
-        <div className="flex items-center gap-1 text-stone-400 text-sm">
+        <div className="a11y-hide flex items-center gap-1 text-stone-400 text-sm">
           <span>🇫🇷</span>
           <span className="text-xs">↔</span>
           <span>🇰🇭</span>

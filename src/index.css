@@ -21,7 +21,16 @@ body {
    + contraste renforcé, zones tactiles plus grandes, texte plus gras.
    ───────────────────────────────────────────────────────────── */
 html.a11y {
-  font-size: 140%; /* 16 → ~22.4px : toute l'UI grossit d'un coup */
+  font-size: 130%; /* 16 → ~20.8px : toute l'UI grossit, mais reste dans la largeur mobile */
+}
+/* En mode A+, on masque le décoratif du header (emojis, drapeaux) pour
+   laisser la place aux commandes essentielles sur écran étroit. */
+html.a11y .a11y-hide {
+  display: none !important;
+}
+/* Le header reflow proprement si jamais ça déborde encore */
+html.a11y header {
+  flex-wrap: wrap;
 }
 /* Contraste : les gris trop clairs deviennent lisibles */
 html.a11y .text-stone-300,
