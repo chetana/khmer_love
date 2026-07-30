@@ -58,7 +58,7 @@ export async function translate(
     parts.push({ inlineData: { mimeType: 'image/jpeg', data: imageBase64.split(',')[1] } });
   }
 
-  const response = await callGemini('gemini-3-flash-preview', {
+  const response = await callGemini('gemini-3.5-flash-lite', {
     contents: [{ parts }],
     generationConfig: { responseMimeType: 'application/json' },
   });
@@ -209,7 +209,7 @@ export async function generateWordOfDay(force = false): Promise<WordOfDay> {
     if (cached && cachedDate === today) return JSON.parse(cached);
   }
 
-  const response = await callGemini('gemini-3-flash-preview', {
+  const response = await callGemini('gemini-3.5-flash-lite', {
     contents: [{ parts: [{ text: 'Génère un mot ou une expression courte et utile pour parler à sa famille cambodgienne. Évite les expressions déjà courantes. Réponds en JSON: {fr, kh, phon}' }] }],
     generationConfig: { responseMimeType: 'application/json' },
   });
@@ -221,7 +221,7 @@ export async function generateWordOfDay(force = false): Promise<WordOfDay> {
 }
 
 export async function askCultureChat(question: string): Promise<string> {
-  const response = await callGemini('gemini-3-flash-preview', {
+  const response = await callGemini('gemini-3.5-flash-lite', {
     contents: [{
       parts: [{
         text: `Tu es un expert de la culture et des traditions khmères (cambodgiennes).
@@ -242,7 +242,7 @@ Inclus : formules d'affection, questions du quotidien (manger, dormir, santé), 
 Varie les registres (formel/informel). Chaque expression doit être naturelle et couramment utilisée.
 Réponds UNIQUEMENT en JSON valide : [{"fr": "...", "kh": "...", "phon": "..."}]`;
 
-  const response = await callGemini('gemini-3-flash-preview', {
+  const response = await callGemini('gemini-3.5-flash-lite', {
     contents: [{ parts: [{ text: customPrompt ?? defaultPrompt }] }],
     generationConfig: { responseMimeType: 'application/json' },
   });
