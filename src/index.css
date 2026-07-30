@@ -32,6 +32,10 @@ html.a11y .a11y-hide {
 html.a11y header {
   flex-wrap: wrap;
 }
+/* Sélecteur de relation : 1 carte par ligne en mode A+ (cartes larges, noms entiers) */
+html.a11y .rel-grid {
+  grid-template-columns: 1fr !important;
+}
 /* Contraste : les gris trop clairs deviennent lisibles */
 html.a11y .text-stone-300,
 html.a11y .text-stone-400 {

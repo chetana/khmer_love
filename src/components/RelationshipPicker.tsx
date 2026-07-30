@@ -53,7 +53,7 @@ export function RelationshipPicker({ current, onSelect, onClose }: RelationshipP
             </button>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1">
+          <div className="rel-grid grid grid-cols-2 gap-3 max-h-[60vh] overflow-y-auto pr-1">
             {RELATIONSHIPS.map((r) => (
               <button
                 key={r.id}
@@ -69,7 +69,7 @@ export function RelationshipPicker({ current, onSelect, onClose }: RelationshipP
                 <div className="min-w-0 flex-1">
                   {/* Listener = who you're talking TO — prominent */}
                   <p className={cn(
-                    'text-sm font-bold leading-tight truncate',
+                    'text-sm font-bold leading-tight',
                     current.id === r.id ? 'text-teal-700' : 'text-stone-800'
                   )}>
                     {r.listenerFr}
