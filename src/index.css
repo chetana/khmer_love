@@ -15,6 +15,50 @@ body {
   font-family: var(--font-khmer);
 }
 
+/* ─────────────────────────────────────────────────────────────
+   Mode malvoyant / gros texte (classe .a11y sur <html>)
+   Lève la taille de police racine → tout le Tailwind (rem) grossit,
+   + contraste renforcé, zones tactiles plus grandes, texte plus gras.
+   ───────────────────────────────────────────────────────────── */
+html.a11y {
+  font-size: 140%; /* 16 → ~22.4px : toute l'UI grossit d'un coup */
+}
+/* Contraste : les gris trop clairs deviennent lisibles */
+html.a11y .text-stone-300,
+html.a11y .text-stone-400 {
+  color: #57534e !important; /* stone-600 */
+}
+html.a11y .text-stone-500 {
+  color: #44403c !important; /* stone-700 */
+}
+html.a11y ::placeholder {
+  color: #78716c !important; /* stone-500, opaque */
+  opacity: 1;
+}
+/* Texte un peu plus gras partout pour la lisibilité */
+html.a11y body {
+  font-weight: 500;
+  color: #1c1917;
+}
+/* Zones tactiles : boutons et liens plus grands et faciles à viser */
+html.a11y button,
+html.a11y a,
+html.a11y [role="button"],
+html.a11y select {
+  min-height: 2.75rem;
+}
+/* Champs de saisie bien lisibles */
+html.a11y input,
+html.a11y textarea {
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+/* Focus visible marqué (navigation clavier / repérage) */
+html.a11y :focus-visible {
+  outline: 3px solid #14b8a6; /* teal-500 */
+  outline-offset: 2px;
+}
+
 .serif-text {
   font-family: var(--font-serif);
 }

@@ -48,6 +48,13 @@ export default function App() {
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [wordOfDay, setWordOfDay] = useState<{ fr: string; kh: string; phon: string } | null>(null);
   const [isRefreshingWord, setIsRefreshingWord] = useState(false);
+  const [a11y, setA11y] = useState(() => localStorage.getItem('khmer_a11y') === '1');
+
+  // Mode malvoyant : ajoute/retire la classe .a11y sur <html> (agrandit toute l'UI)
+  useEffect(() => {
+    document.documentElement.classList.toggle('a11y', a11y);
+    localStorage.setItem('khmer_a11y', a11y ? '1' : '0');
+  }, [a11y]);
 
   const { toasts, showToast } = useToast();
   const { favorites, history, toggleFavorite, isFavorite, addToHistory } = useFavorites();
@@ -109,6 +116,8 @@ export default function App() {
       <Header
         relationship={relationship}
         onOpenPicker={() => setShowPicker(true)}
+        a11y={a11y}
+        onToggleA11y={() => setA11y((v) => !v)}
       />
 
       <main className="flex-1 overflow-y-auto p-4 pb-24">
