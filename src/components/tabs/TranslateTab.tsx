@@ -528,7 +528,7 @@ export function TranslateTab({
             className="khmer-text w-full h-24 p-0 bg-transparent border-none focus:ring-0 text-xl transition-all placeholder:text-stone-300 resize-none"
           />
 
-          <div className="flex justify-between items-center">
+          <div className="t-actions flex justify-between items-center">
             <div className="flex gap-2">
               <button
                 onClick={() => reverseGalleryInputRef.current?.click()}
@@ -571,16 +571,18 @@ export function TranslateTab({
               </button>
             </div>
 
-            <button
-              onClick={() => handleReverseTranslate()}
-              disabled={reverseLoading || (!reverseText.trim() && !reversePendingImage)}
-              className="px-5 py-2.5 bg-teal-600 text-white text-sm font-semibold rounded-full hover:bg-teal-700 shadow-sm disabled:bg-stone-100 disabled:text-stone-300 transition-all flex items-center gap-2"
-            >
-              {reverseLoading
-                ? <><Sparkles className="w-4 h-4 animate-spin" /> Traduction...</>
-                : <><MessageSquare className="w-4 h-4" /> Comprendre</>
-              }
-            </button>
+            <div className="t-send">
+              <button
+                onClick={() => handleReverseTranslate()}
+                disabled={reverseLoading || (!reverseText.trim() && !reversePendingImage)}
+                className="t-send-btn px-5 py-2.5 bg-teal-600 text-white text-sm font-semibold rounded-full hover:bg-teal-700 shadow-sm disabled:bg-stone-100 disabled:text-stone-300 transition-all flex items-center justify-center gap-2"
+              >
+                {reverseLoading
+                  ? <><Sparkles className="w-4 h-4 animate-spin" /> Traduction...</>
+                  : <><MessageSquare className="w-4 h-4" /> Comprendre</>
+                }
+              </button>
+            </div>
           </div>
         </div>
 
