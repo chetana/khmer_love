@@ -105,7 +105,8 @@ app.post('/api/transcribe', express.json({ limit: '20mb' }), async (req, res) =>
           { inlineData: { mimeType, data: audio } },
           { text: 'Transcris exactement ce qui est dit dans cet audio, mot pour mot. Réponds UNIQUEMENT avec le texte transcrit, sans aucun commentaire ni ponctuation ajoutée.' },
         ]}],
-        generationConfig: { temperature: 0.1, maxOutputTokens: 300, thinkingConfig: { thinkingBudget: 0 } },
+        // 2048 (pas 300) : un vocal long ne doit pas voir sa transcription coupée
+        generationConfig: { temperature: 0.1, maxOutputTokens: 2048, thinkingConfig: { thinkingBudget: 0 } },
       }),
     });
     const data = await geminiRes.json();

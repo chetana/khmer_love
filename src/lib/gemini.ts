@@ -60,10 +60,16 @@ export async function translate(
 
   const response = await callGemini('gemini-3.5-flash-lite', {
     contents: [{ parts }],
-    generationConfig: { responseMimeType: 'application/json' },
+    // maxOutputTokens explicite et large : évite toute troncature du JSON sur un message long
+    generationConfig: { responseMimeType: 'application/json', maxOutputTokens: 8192 },
   });
 
-  return JSON.parse(getText(response) || '{}');
+  const raw = getText(response);
+  if (response?.candidates?.[0]?.finishReason === 'MAX_TOKENS') {
+    // Sortie coupée (message extrême) : erreur claire plutôt qu'un JSON.parse silencieux
+    throw new Error('Message trop long pour être traduit d’un coup — essaie de le raccourcir un peu.');
+  }
+  return JSON.parse(raw || '{}');
 }
 
 let _audioCtx: AudioContext | null = null;
