@@ -13,6 +13,32 @@ if (!GEMINI_API_KEY) {
   process.exit(1);
 }
 
+// ── Rate-limit par IP (protection anti-bot / anti-abus de coût) ──────────────
+// Ces 3 endpoints appellent Gemini (parfois jusqu'à 3× en cascade pour le TTS) sans
+// aucune garde jusqu'ici : un bot qui les spamme fait à la fois exploser la facture
+// Gemini (clé API publique) ET le CPU du container (chaque requête tient l'instance
+// active plusieurs secondes le temps des appels réseau). Fenêtre glissante en mémoire,
+// perdue au scale-to-zero : sans gravité pour une protection anti-abus.
+const RL_WINDOW_MS = 60_000;
+const RL_MAX = 15; // large pour un usage humain (TTS répété), borne un bot
+const rlHits = new Map();
+function clientIp(req) {
+  const xff = req.headers['x-forwarded-for'];
+  return (xff ? xff.split(',')[0].trim() : req.socket.remoteAddress) || 'unknown';
+}
+function rateLimit(req, res, next) {
+  const ip = clientIp(req);
+  const now = Date.now();
+  const hits = (rlHits.get(ip) || []).filter((t) => now - t < RL_WINDOW_MS);
+  if (hits.length >= RL_MAX) return res.status(429).json({ error: 'Too many requests' });
+  hits.push(now);
+  rlHits.set(ip, hits);
+  if (rlHits.size > 5000) {
+    for (const [k, v] of rlHits) if (!v.some((t) => now - t < RL_WINDOW_MS)) rlHits.delete(k);
+  }
+  next();
+}
+
 // Helper: call Gemini and return { status, data }
 async function callGeminiAPI(model, body) {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
@@ -41,7 +67,7 @@ function buildRetryPrompt(originalText) {
 }
 
 // Main Gemini API endpoint — called directly from the browser (no SDK, no service worker)
-app.post('/api/gemini', express.json({ limit: '20mb' }), async (req, res) => {
+app.post('/api/gemini', rateLimit, express.json({ limit: '20mb' }), async (req, res) => {
   const { model, ...body } = req.body;
   if (!model) return res.status(400).json({ error: 'model is required' });
 
@@ -91,7 +117,7 @@ app.post('/api/gemini', express.json({ limit: '20mb' }), async (req, res) => {
 });
 
 // Audio transcription — Float32 WAV → texte via Gemini multimodal
-app.post('/api/transcribe', express.json({ limit: '20mb' }), async (req, res) => {
+app.post('/api/transcribe', rateLimit, express.json({ limit: '20mb' }), async (req, res) => {
   const { audio, mimeType } = req.body;
   if (!audio || !mimeType) return res.status(400).json({ error: 'audio and mimeType required' });
 
@@ -120,7 +146,12 @@ app.post('/api/transcribe', express.json({ limit: '20mb' }), async (req, res) =>
 });
 
 // Legacy proxy for the AI Studio service worker (kept as fallback)
-app.use('/gemini-api-proxy', (req, res) => {
+app.use('/gemini-api-proxy', rateLimit, (req, res) => {
+  // Pas de express.json() ici (streaming brut vers Gemini) → cap manuel sur Content-Length,
+  // sinon ce proxy ouvert accepterait n'importe quelle taille de payload vers l'API Gemini.
+  const contentLength = parseInt(req.headers['content-length'] || '0', 10);
+  if (contentLength > 20 * 1024 * 1024) return res.status(413).json({ error: 'Payload too large' });
+
   const originalUrl = new URL(req.url, 'http://localhost');
   originalUrl.searchParams.delete('__applet_proxy');
   const targetPath = originalUrl.pathname + (originalUrl.search || '');
