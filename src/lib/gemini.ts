@@ -148,7 +148,7 @@ async function playBase64Pcm(base64Audio: string): Promise<void> {
   try {
     const ctx = getAudioCtx();
     if (ctx.state === 'suspended') await ctx.resume();
-    const audioBuffer = await ctx.decodeAudioData(wavBytes.buffer.slice(0));
+    const audioBuffer = await ctx.decodeAudioData(wavBytes.buffer.slice(0) as ArrayBuffer);
     const source = ctx.createBufferSource();
     source.buffer = audioBuffer;
     source.connect(ctx.destination);
